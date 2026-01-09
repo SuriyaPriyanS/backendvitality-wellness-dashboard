@@ -86,7 +86,7 @@ app.use(notFound); // 404 handler
 app.use(errorHandler); // Global error handler
 
 // Start server
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 4001;
 
 const server = app.listen(PORT, () => {
   console.log('\n' + '='.repeat(60));
