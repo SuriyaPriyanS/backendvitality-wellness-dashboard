@@ -3,8 +3,10 @@ import mongoose from 'mongoose';
 const connectDatabase = async () => {
   try {
     const conn = await mongoose.connect(process.env.MONGODB_URI, {
-      serverSelectionTimeoutMS: 5000,
+      serverSelectionTimeoutMS: 30000,
       socketTimeoutMS: 45000,
+      connectTimeoutMS: 30000,
+      bufferCommands: false,
     });
 
     console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
